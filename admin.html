@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocho's - Panel Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Permanent+Marker&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="login-screen active">
+        <div class="login-container">
+            <div class="login-logo">⚔️ Pocho's Admin</div>
+            <h2>Panel de Control</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <input type="text" id="loginUsername" placeholder="Usuario" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="btn-login">Acceder</button>
+            </form>
+            <p class="login-hint">Usuario: admin | Contraseña: admin1</p>
+            <a href="index.html" class="btn-back-to-store">← Volver a la Tienda</a>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="admin-panel">
+        
+        <!-- HEADER -->
+        <header class="admin-header">
+            <div class="admin-header-container">
+                <h1 class="admin-logo">⚔️ Admin Pocho's</h1>
+                <nav class="admin-nav">
+                    <button class="nav-btn active" data-tab="productos">
+                        📦 PRODUCTOS
+                    </button>
+                    <button class="nav-btn" data-tab="settings">
+                        ⚙️ CONFIGURACIÓN
+                    </button>
+                    <a href="index.html" class="nav-btn-link" title="Ir a la tienda">
+                        🏪 TIENDA
+                    </a>
+                </nav>
+                <button class="logout-btn" onclick="handleLogout()">
+                    🚪 Salir
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <!-- PRODUCTOS TAB -->
+            <section id="tab-productos" class="tab-content active">
+                <div class="section-header">
+                    <h2>Gestión de Productos</h2>
+                    <button class="btn-primary" onclick="showNewProductForm()">
+                        <i class="fas fa-plus"></i> Nuevo Producto
+                    </button>
+                </div>
+
+                <div class="products-list">
+                    <div id="productsContainer" class="products-container"></div>
+                </div>
+            </section>
+
+            <!-- SETTINGS TAB -->
+            <section id="tab-settings" class="tab-content">
+                <div class="section-header">
+                    <h2>Configuración</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- Firebase Settings -->
+                    <div class="settings-card">
+                        <h3>🗄️ Firebase</h3>
+                        <div class="form-group">
+                            <label>API Key</label>
+                            <input type="password" id="firebaseApiKey" placeholder="Tu Firebase API Key">
+                        </div>
+                        <div class="form-group">
+                            <label>Project ID</label>
+                            <input type="text" id="firebaseProjectId" placeholder="Tu Project ID">
+                        </div>
+                        <button class="btn-secondary" onclick="saveFirebaseConfig()">Guardar Firebase</button>
+                    </div>
+
+                    <!-- Cloudinary Settings -->
+                    <div class="settings-card">
+                        <h3>☁️ Cloudinary</h3>
+                        <div class="form-group">
+                            <label>Cloud Name</label>
+                            <input type="text" id="cloudinaryCloudName" placeholder="Tu Cloud Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Upload Preset</label>
+                            <input type="text" id="cloudinaryUploadPreset" placeholder="Tu Upload Preset">
+                        </div>
+                        <div class="form-group">
+                            <label>API Key</label>
+                            <input type="password" id="cloudinaryApiKey" placeholder="Tu Cloudinary API Key">
+                        </div>
+                        <button class="btn-secondary" onclick="saveCloudinaryConfig()">Guardar Cloudinary</button>
+                    </div>
+
+                    <!-- Documentation -->
+                    <div class="settings-card">
+                        <h3>📖 Documentación</h3>
+                        <p>Para configurar Cloudinary:</p>
+                        <ol>
+                            <li>Ve a cloudinary.com</li>
+                            <li>Crea una cuenta gratuita</li>
+                            <li>Obtén tu Cloud Name en Dashboard</li>
+                            <li>Crea un Upload Preset en Settings</li>
+                            <li>Pega los valores aquí</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PRODUCT MODAL -->
+    <div id="productModal" class="modal">
+        <div class="modal-content product-form">
+            <div class="modal-header">
+                <h2 id="formTitle">Nuevo Producto</h2>
+                <button class="close-modal" onclick="closeProductModal()">&times;</button>
+            </div>
+
+            <form id="productForm" onsubmit="handleSaveProduct(event)">
+                <!-- Basic Info -->
+                <div class="form-section">
+                    <h3>Información Básica</h3>
+                    <div class="form-group">
+                        <label>Título del Producto</label>
+                        <input type="text" id="productTitle" placeholder="Ej: FIGURA DE ACCIÓN" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <textarea id="productDescription" placeholder="Describe el producto..." rows="3" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Precio ($)</label>
+                            <input type="number" id="productPrice" min="0" step="0.01" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Categoría</label>
+                            <select id="productCategory" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Calificación ⭐</label>
+                            <input type="number" id="productRating" min="0" max="5" step="0.1" value="5" required>
+                        </div>
+                    </div>
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="productFeatured">
+                        <label for="productFeatured">Destacado</label>
+                    </div>
+                </div>
+
+                <!-- Images Section -->
+                <div class="form-section">
+                    <h3>Imágenes del Producto</h3>
+                    
+                    <!-- Drag and Drop Area -->
+                    <div id="dragDropArea" class="drag-drop-area">
+                        ☁️
+                        <p>Arrastra imágenes aquí o <span class="highlight">haz clic</span></p>
+                        <small>PNG, JPG, WEBP (máx. 5MB)</small>
+                        <input type="file" id="imageInput" accept="image/*" multiple hidden>
+                    </div>
+
+                    <!-- Images Preview & Reorder -->
+                    <div id="imagesContainer" class="images-container"></div>
+
+                    <div id="uploadProgress" class="upload-progress" style="display: none;">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <span id="progressText">Subiendo...</span>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeProductModal()">Cancelar</button>
+                    <button type="submit" class="btn-save">Guardar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="notification"></div>
+
+    <script src="config.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+</html>

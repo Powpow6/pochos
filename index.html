@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocho's - Tienda Oficial</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Permanent+Marker&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <button class="burger-menu-btn" onclick="toggleBurgerMenu()">☰</button>
+            <h1 class="logo">⚔️ Pocho's X ⚡</h1>
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#inicio" onclick="closeBurgerMenu()">Inicio</a></li>
+                    <li><a href="#catalogo" onclick="closeBurgerMenu()">Catálogo</a></li>
+                    <li><a href="#novedades" onclick="closeBurgerMenu()">Novedades</a></li>
+                    <li><a href="#ofertas" onclick="closeBurgerMenu()">Ofertas</a></li>
+                    <li><a href="#" onclick="openAdminAccess(event)" class="admin-link">⚙️ Admin</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒
+                <div class="cart-count" style="display: none;">0</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="slideshow-container">
+            <div class="slide"><img src="img/jujutsu.jpg" alt="Jujutsu Kaisen"></div>
+            <div class="slide"><img src="img/dan.jpg" alt="Anime Style"></div>
+            <div class="slide"><img src="img/demon.jpg" alt="Demon Slayer"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="manga-text">¡BIENVENIDO A LA TIENDA OFICIAL DE Pocho's!</h1>
+            <a href="#catalogo" class="btn-hero">EXPLORA AHORA</a>
+        </div>
+    </section>
+
+    <section class="search-section">
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Busca tu producto favorito...">
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="todos">Todos</button>
+            <button class="filter-btn" data-filter="figuras">Figuras</button>
+            <button class="filter-btn" data-filter="manga">Manga</button>
+            <button class="filter-btn" data-filter="ropa">Ropa</button>
+        </div>
+    </section>
+
+    <section id="catalogo" class="featured-products">
+        <h2 class="section-title">Lo más vendido</h2>
+        <div class="product-grid"></div>
+    </section>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">✕</span>
+            <div class="modal-img-container">
+                <img id="modalImg" src="" alt="" class="modal-img">
+            </div>
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <p id="modalPrice" class="modal-price"></p>
+                <p id="modalRating" class="modal-rating"></p>
+            </div>
+            <p id="modalDescription" class="modal-description"></p>
+            
+            <div class="quantity-selector">
+                <button class="qty-btn">−</button>
+                <input type="number" class="qty-input" value="1" min="1">
+                <button class="qty-btn">+</button>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="btn-modal btn-continue">
+                    🛒 AGREGAR AL CARRITO
+                </button>
+                <a href="#" class="btn-modal btn-whatsapp" target="_blank">
+                    📞 CONSULTAR POR WHATSAPP
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="https://wa.me/" target="_blank">WhatsApp</a>
+                <a href="#">Términos</a>
+            </div>
+            <p class="footer-text">&copy; 2026 Pocho's Studio. Diseñado para Guerreros. 🚀</p>
+            <button class="footer-admin-btn" onclick="openAdminAccess(event)" title="Acceso Administrador"></button>
+        </div>
+    </footer>
+
+    <!-- ADMIN LOGIN MODAL (Google Auth) -->
+    <div id="adminLoginModal" class="admin-login-modal">
+        <div class="admin-login-content">
+            <button class="close-modal" onclick="closeAdminLogin()">✕</button>
+            <h2>Acceso Admin</h2>
+            <p>Inicia sesión con Google para acceder al panel de administración</p>
+            <button class="btn-google-auth" onclick="loginWithGoogle()" disabled title="Las credenciales de Firebase se configurarán pronto">
+                <i class="fab fa-google"></i> Inicia sesión con Google
+            </button>
+            <p class="auth-hint">Esperando configuración de Firebase...</p>
+            <a href="admin.html" class="btn-local-admin">O accede al panel local</a>
+        </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-sidebar-header">
+            <h3>Tu Carrito</h3>
+            <button class="cart-close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalPrice">$0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="checkoutCart()">Completar Compra</button>
+            <button class="btn-reset-cart" onclick="resetCart()">Limpiar Carrito</button>
+        </div>
+    </div>
+
+    <!-- CART OVERLAY -->
+    <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
